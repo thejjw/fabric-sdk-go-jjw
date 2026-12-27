@@ -1,0 +1,24 @@
+version: 2
+updates:
+  - package-ecosystem: docker-compose
+    directory: /test/performance/prometheus
+    schedule:
+      interval: weekly
+    groups:
+      dependencies:
+        patterns:
+          - '*'
+  - package-ecosystem: gomod
+    directories:
+      - /
+      - /scripts/_go/src/chaincoded
+      - /scripts/_go/src/gofilter
+      - /scripts/_go/src/pkcs11helper
+      - /test/integration
+      - /test/performance
+    schedule:
+      interval: weekly
+    groups:
+      dependencies:
+        patterns:
+          - '*'
